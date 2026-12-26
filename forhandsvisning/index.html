@@ -2149,6 +2149,7 @@ const NO_ADS = new Set([
   "Naturkatastrofer","Klimatförändringar","Krediträtt och obestånd","Uppsägning och avskedande",
   // Känsligt: sexualitet, diskriminering och religion
   "Pubertet och sexualitet","Sexualitet och relationer","Arbetsmiljö och diskriminering","Klass, kön och etnicitet",
+  "Grupper och fördomar","Jämställdhet och mångfald i arbetslivet","Stress och arbetshälsa","Ledarskap och hälsa","Omställning och avveckling","Frånvaro och personalomsättning","Flexibilitet och otrygga anställningar",
   "Vad är religion?","Fornnordisk och samisk religion","Religiösa högtider","Judendom","Kristendom","Islam","Hinduism","Buddhism",
   "Hinduism och buddhism","Religion i Sverige","Livsfrågor och identitet"
 ]);
@@ -2218,7 +2219,11 @@ const UNI_PROGRAMS = [
   {id:"amn", name:"Ämneslärarprogrammet", sub:"300–330 hp", courses:["Pedagogik grundkurs","Vetenskaplig metod"]},
   {id:"sys", name:"Systemvetenskap", sub:"180 hp", courses:["Programmeringsteknik","Databaser","Systemutveckling"]},
   {id:"dv", name:"Datavetenskap (kandidat)", sub:"180 hp", courses:["Programmeringsteknik","Datastrukturer och algoritmer","Diskret matematik","Databaser"]},
-  {id:"hr", name:"Personal- och arbetslivsprogrammet", sub:"180 hp", courses:["Organisation och ledarskap","Arbetsrätt","Psykologi grundkurs"]},
+  {id:"hr", name:"Personalvetarprogrammet", sub:"180 hp · personal- och arbetslivsfrågor", courses:["Organisation och ledarskap","Organisationspedagogik","Personalekonomi","Arbetsrätt","Arbetsmiljöarbete","HR i teori och praktik","Arbetslivets sociologi","Psykologi grundkurs","Vetenskaplig metod"]},
+  {id:"pao", name:"Personal, arbete och organisation (kandidat)", sub:"180 hp · PAO", courses:["Socialpsykologi","Personlighetspsykologi","Psykologi grundkurs","Sociologi A","Organisationspedagogik","Arbetsrätt","Personalekonomi","HR i teori och praktik","Arbets- och organisationspsykologi","Arbetslivets sociologi","Pedagogik grundkurs","Vetenskaplig metod"]},
+  {id:"mhrm", name:"Master – Strategisk HR och arbetsliv", sub:"120 hp · avancerad nivå", courses:["Strategisk HRM","HRM i samhällsperspektiv","Hållbart ledarskap","Konflikt och samarbete i organisationer","People analytics","Forskningsmetoder avancerad nivå"]},
+  {id:"maop", name:"Master – Arbets- och organisationspsykologi", sub:"120 hp · avancerad nivå", courses:["Arbets- och organisationspsykologi","Hållbart ledarskap","Konflikt och samarbete i organisationer","People analytics","Forskningsmetoder avancerad nivå"]},
+  {id:"marb", name:"Magister – Arbetsvetenskap", sub:"60 hp · avancerad nivå", courses:["HRM i samhällsperspektiv","Arbetsmiljöarbete","Arbetslivets sociologi","Forskningsmetoder avancerad nivå"]},
   {id:"fm", name:"Fastighetsmäklarprogrammet", sub:"180 hp", courses:["Fastighetsrätt","Nationalekonomi A","Företagsekonomi A"]},
   {id:"fys", name:"Fysioterapeutprogrammet", sub:"180 hp", courses:["Anatomi och fysiologi","Fysiologi och träningslära"]},
   {id:"fri", name:"Fristående kurser", sub:"Välj själv", courses:["Vetenskaplig metod"]}
@@ -2227,7 +2232,8 @@ const UNI_COURSES = ["Företagsekonomi A","Redovisning grundkurs","Finansiering 
   "Statistik grundkurs","Envariabelanalys","Flervariabelanalys","Linjär algebra","Diskret matematik","Programmeringsteknik","Datastrukturer och algoritmer","Databaser","Systemutveckling",
   "Mekanik","Hållfasthetslära","Elektroteknik grundkurs","Juridisk översiktskurs","Avtalsrätt","Straffrätt","Förvaltningsrätt","Affärsjuridik grundkurs","Arbetsrätt","Socialrätt","Fastighetsrätt",
   "Anatomi och fysiologi","Cellbiologi","Farmakologi","Omvårdnad grundkurs","Fysiologi och träningslära","Psykologi grundkurs","Sociologi A","Pedagogik grundkurs","Barns utveckling och lärande",
-  "Matematikdidaktik","Svenska för grundlärare","Vetenskaplig metod","Folkhälsovetenskap grundkurs"];
+  "Matematikdidaktik","Svenska för grundlärare","Vetenskaplig metod","Folkhälsovetenskap grundkurs",
+  "Socialpsykologi","Personlighetspsykologi","Organisationspedagogik","Personalekonomi","HR i teori och praktik","Arbets- och organisationspsykologi","Arbetslivets sociologi","Arbetsmiljöarbete","Strategisk HRM","HRM i samhällsperspektiv","Hållbart ledarskap","Konflikt och samarbete i organisationer","People analytics","Forskningsmetoder avancerad nivå"];
 // Grundskolan: alla läser samma ämnen, så man väljer årskurs i stället för program.
 // Kurserna är delade per årskurs, så att frågorna handlar om det man läser just nu.
 const GR_SUBJECTS = ["Matematik","Svenska","Engelska","Biologi","Fysik","Kemi","Historia","Samhällskunskap","Geografi","Religionskunskap","Teknik","Hem- och konsumentkunskap"];
@@ -2238,9 +2244,56 @@ const GR_PROGRAMS = [7, 8, 9].map(y => ({id:"ak"+y, name:"Årskurs "+y, sub:y===
 const PROGRAMS = {grundskola:GR_PROGRAMS, gymnasium:GY_PROGRAMS, universitet:UNI_PROGRAMS};
 const LEVEL_NAME = {grundskola:"Grundskolan", gymnasium:"Gymnasiet", universitet:"Högskola & universitet"};
 const isGr = (lv=S.level) => lv==="grundskola";
-const ALIASES = {"företagsekonomi":"fek","nationalekonomi":"nek","matematik":"ma matte","juridik":"jur juridik","programmering":"prog kod","civilingenjör":"civing ingenjör","läkarprogrammet":"läkare medicin","sjuksköterskeprogrammet":"ssk sjuksköterska vård","psykologprogrammet":"psykolog","civilekonomprogrammet":"ekonom ekonomi företagsekonomi fek","ekonomprogrammet (kandidat)":"ekonom ekonomi företagsekonomi fek kandidat","envariabelanalys":"envarre analys matte","linjär algebra":"linalg matte","statistik":"stat","engelska":"eng","svenska":"sve"};
+const ALIASES = {"företagsekonomi":"fek","nationalekonomi":"nek","matematik":"ma matte","juridik":"jur juridik","programmering":"prog kod","civilingenjör":"civing ingenjör","läkarprogrammet":"läkare medicin","sjuksköterskeprogrammet":"ssk sjuksköterska vård","psykologprogrammet":"psykolog","civilekonomprogrammet":"ekonom ekonomi företagsekonomi fek","ekonomprogrammet (kandidat)":"ekonom ekonomi företagsekonomi fek kandidat","envariabelanalys":"envarre analys matte","linjär algebra":"linalg matte","statistik":"stat","personalvetarprogrammet":"hr personal personalvetare pao","personal, arbete och organisation (kandidat)":"pao hr personal personalvetare","master – strategisk hr och arbetsliv":"master hr hrm personal","master – arbets- och organisationspsykologi":"master psykologi aop organisation","magister – arbetsvetenskap":"magister arbetsliv hr","engelska":"eng","svenska":"sve",
+  "hrm":"hr personal","personalekonomi":"hr personal","arbetsrätt":"hr las juridik","arbetsmiljö":"hr","organisationspedagogik":"hr personal lärande","people analytics":"hr data statistik","hr i teori":"personal rekrytering","arbetslivets sociologi":"hr arbetsliv","arbets- och organisationspsykologi":"hr aop psykologi","konflikt och samarbete":"hr ledarskap","hållbart ledarskap":"hr ledarskap chef","organisation och ledarskap":"hr ledarskap chef","socialpsykologi":"psykologi psyk","personlighetspsykologi":"psykologi psyk","psykologi":"psyk","forskningsmetoder":"metod uppsats","vetenskaplig metod":"metod uppsats","programmeringsteknik":"prog kod data","datastrukturer":"prog kod data","databaser":"data sql","naturvetenskapsprogrammet":"natur nv","samhällsvetenskapsprogrammet":"samhälle sa","ekonomiprogrammet":"ekonomi ek","teknikprogrammet":"teknik te"};
 
 const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+/* Smart sökning: varje sökord jämförs med orden i namnet och i aliasen.
+   Hela ord ger mest poäng, sedan början av ett ord, sedan en bit inne i ett ord.
+   Felstavningar räknas som träff om ett eller två tecken skiljer (beror på ordets längd). */
+const wordsOf = s => norm(s).replace(/[^a-z0-9]+/g," ").trim().split(" ").filter(Boolean);
+function editDist(a, b, max){   // Damerau–Levenshtein (bytta grannbokstäver = 1 fel), avbryter när det blir för många fel
+  if(Math.abs(a.length-b.length) > max) return max+1;
+  let pp = null, p = Array.from({length:b.length+1}, (_,j)=>j);
+  for(let i=1; i<=a.length; i++){
+    const c = [i]; let best = i;
+    for(let j=1; j<=b.length; j++){
+      let v = Math.min(p[j]+1, c[j-1]+1, p[j-1]+(a[i-1]===b[j-1]?0:1));
+      if(pp && i>1 && j>1 && a[i-1]===b[j-2] && a[i-2]===b[j-1]) v = Math.min(v, pp[j-2]+1);
+      c.push(v); if(v<best) best = v;
+    }
+    if(best > max) return max+1;
+    pp = p; p = c;
+  }
+  return p[b.length];
+}
+const typoMax = t => t.length>=7 ? 2 : t.length>=4 ? 1 : 0;
+function tokScore(t, words, w){   // w = vikt (namnet väger mer än alias)
+  let s = 0, fz = false;
+  for(const x of words){
+    let v = 0, f = false;
+    if(x===t) v = 4;
+    else if(x.startsWith(t)) v = 3;
+    else if(t.length>=3 && x.includes(t)) v = 2;
+    else { const m = typoMax(t); if(m){
+      let d = editDist(t, x, m), pre = 0;   // hela ordet felstavat väger lite mer än början av ett längre ord
+      if(x.length > t.length) for(let L=t.length-1; L<=t.length+1 && d>0; L++) if(L>0 && L<x.length){ const e = editDist(t, x.slice(0,L), m); if(e<d){ d = e; pre = .2; } }
+      if(d<=m){ v = 1.6 - 0.4*d - pre; f = true; } } }
+    if(v*w > s){ s = v*w; fz = f; }
+  }
+  return {s, fz};
+}
+function scoreText(toks, nameW, extraW){   // 0 = ingen träff. Alla sökord måste träffa något.
+  let tot = 0, fuzzy = false;
+  for(const t of toks){
+    const a = tokScore(t, nameW, 1), b = tokScore(t, extraW, .85), r = a.s>=b.s ? a : b;
+    if(!r.s) return {s:0};
+    tot += r.s; if(r.fz) fuzzy = true;
+  }
+  if(toks[0] && nameW[0] && nameW[0].startsWith(toks[0])) tot += 1;
+  return {s:tot, fuzzy};
+}
+const aliasFor = n => Object.entries(ALIASES).filter(([k])=>norm(n).includes(norm(k))).map(([,v])=>v).join(" ");
 const CATALOG = (() => {
   const out = [];
   GY_PROGRAMS.forEach(p => {
@@ -2252,14 +2305,18 @@ const CATALOG = (() => {
   GR_COURSES.forEach(c => out.push({k:"kurs", lv:"grundskola", n:c, sub:"Ämne · grundskolan"}));
   GY_COURSES.forEach(c => out.push({k:"kurs", lv:"gymnasium", n:c, sub:"Kurs · gymnasiet"}));
   UNI_COURSES.forEach(c => out.push({k:"kurs", lv:"universitet", n:c, sub:"Kurs · finns på flera lärosäten"}));
-  out.forEach(x => { const al = Object.entries(ALIASES).filter(([k])=>norm(x.n).includes(norm(k))).map(([,v])=>v).join(" "); x.key = norm(x.n+" "+al+" "+x.sub); });
+  out.forEach(x => { x.nw = wordsOf(x.n); x.xw = wordsOf(aliasFor(x.n)+(x.k==="program" ? " "+x.sub : "")); });   // kursernas undertext är likadan för alla och ska inte ge träffar
   return out;
 })();
 function searchCatalog(q, only){
-  const toks = norm(q).split(/\s+/).filter(Boolean);
+  const toks = wordsOf(q);
   if(!toks.length) return [];
-  return CATALOG.filter(x => (!only || x.k===only) && toks.every(t => x.key.includes(t)))
-    .sort((a,b) => (norm(a.n).startsWith(toks[0])?0:1) - (norm(b.n).startsWith(toks[0])?0:1) || a.n.length-b.n.length).slice(0,24);
+  let hits = [];
+  for(const x of CATALOG){ if(only && x.k!==only) continue;
+    const r = scoreText(toks, x.nw, x.xw); if(r.s) hits.push({...x, score:r.s, fuzzy:r.fuzzy}); }
+  // Finns det tydliga träffar visas inte de som bara liknar ordet
+  if(hits.filter(h=>!h.fuzzy).length >= 3) hits = hits.filter(h=>!h.fuzzy);
+  return hits.sort((a,b) => b.score-a.score || (a.k==="program"?0:1)-(b.k==="program"?0:1) || a.n.localeCompare(b.n, "sv", {numeric:true})).slice(0,24);
 }
 const levelOf = c => GR_COURSES.includes(c) ? "grundskola" : GY_COURSES.includes(c) ? "gymnasium" : "universitet";
 
@@ -2278,6 +2335,7 @@ const RELATED_GROUPS = [
   ["Anatomi och fysiologi","Cellbiologi","Farmakologi","Omvårdnad grundkurs","Fysiologi och träningslära","Folkhälsovetenskap grundkurs"],
   ["Psykologi grundkurs","Sociologi A","Pedagogik grundkurs","Barns utveckling och lärande","Vetenskaplig metod","Organisation och ledarskap"],
   ["Pedagogik grundkurs","Barns utveckling och lärande","Matematikdidaktik","Svenska för grundlärare"],
+  ["Organisation och ledarskap","Arbetsrätt","Psykologi grundkurs","Sociologi A","Pedagogik grundkurs","Vetenskaplig metod","Socialpsykologi","Personlighetspsykologi","Organisationspedagogik","Personalekonomi","HR i teori och praktik","Arbets- och organisationspsykologi","Arbetslivets sociologi","Arbetsmiljöarbete","Strategisk HRM","HRM i samhällsperspektiv","Hållbart ledarskap","Konflikt och samarbete i organisationer","People analytics","Forskningsmetoder avancerad nivå"],
   // Grundskolan: subjOf("Fysik åk 8") blir "Fysik åk"
   ["Matematik åk","Fysik åk","Kemi åk","Biologi åk","Teknik åk"],
   ["Historia åk","Samhällskunskap åk","Geografi åk","Religionskunskap åk"],
@@ -2436,7 +2494,21 @@ const MOMENTS = {
   "Matematikdidaktik":["Taluppfattning","Representationer och problemlösning","Matematiska förmågor","Undervisning och bedömning"],
   "Svenska för grundlärare":["Läs- och skrivinlärning","Läsförståelse och litteratur","Grammatik och språkriktighet","Andraspråk och språkutvecklande undervisning"],
   "Vetenskaplig metod":["Vetenskapsteori","Kvantitativ metod","Kvalitativ metod","Forskningsetik och vetenskapligt skrivande"],
-  "Folkhälsovetenskap grundkurs":["Hälsans bestämningsfaktorer","Epidemiologi","Prevention och hälsofrämjande","Levnadsvanor och folkhälsa"]
+  "Folkhälsovetenskap grundkurs":["Hälsans bestämningsfaktorer","Epidemiologi","Prevention och hälsofrämjande","Levnadsvanor och folkhälsa"],
+  "Socialpsykologi":["Socialt inflytande och grupptryck","Attityder och attribution","Grupper och fördomar","Självet och sociala relationer"],
+  "Personlighetspsykologi":["Personlighetsteorier","Femfaktormodellen och egenskaper","Personlighetstest och bedömning","Arv, miljö och personlighet"],
+  "Organisationspedagogik":["Lärande i arbetet","Kompetensutveckling","Lärande organisationer","Utvärdering av utbildning"],
+  "Personalekonomi":["Personalkostnader och lön","Personalekonomiska nyckeltal","Kalkyler för HR-insatser","Frånvaro och personalomsättning"],
+  "HR i teori och praktik":["Rekrytering och urval","Lönesättning och belöning","Introduktion och medarbetarsamtal","Omställning och avveckling"],
+  "Arbets- och organisationspsykologi":["Arbetsmotivation och engagemang","Stress och arbetshälsa","Organisationskultur och klimat","Urvalspsykologi"],
+  "Arbetslivets sociologi":["Arbetets organisering","Arbetsmarknad och anställning","Fack och partsrelationer","Jämställdhet och mångfald i arbetslivet"],
+  "Arbetsmiljöarbete":["Systematiskt arbetsmiljöarbete","Organisatorisk och social arbetsmiljö","Fysisk arbetsmiljö och ergonomi","Skyddsombud och samverkan"],
+  "Strategisk HRM":["HR-strategi och affärsstrategi","Högpresterande arbetssystem","HR-rollen och HR-modeller","Talangförsörjning och arbetsgivarvarumärke"],
+  "HRM i samhällsperspektiv":["Den svenska modellen","Arbetslivets förändring","Flexibilitet och otrygga anställningar","Jämförande och internationell HRM"],
+  "Hållbart ledarskap":["Transformativt och autentiskt ledarskap","Delat ledarskap och medarbetarskap","Ledarskap och hälsa","Etik och ansvar i ledarskap"],
+  "Konflikt och samarbete i organisationer":["Konfliktteorier","Konflikthantering och medling","Förhandling","Samverkan och inflytande"],
+  "People analytics":["HR-data och mått","Statistisk analys av HR-data","Medarbetarundersökningar","Etik och dataskydd i HR-analys"],
+  "Forskningsmetoder avancerad nivå":["Forskningsdesign","Avancerad kvantitativ analys","Kvalitativ analys och kodning","Att skriva en masteruppsats"]
 };
 const OVERVIEW = "Översikt: kursens mål";
 // Moment för en kurs: kända moment, annars kursplanens mål. Moment som bara finns i paket läggs först.
@@ -3569,6 +3641,7 @@ function renderResults(id, q, ctx){
     ${progs.length ? `<h4>Program och inriktningar</h4>${progs.map(row).join("")}` : ""}
     ${courses.length ? `<h4>${isGr(myLv) ? "Ämnen och kurser" : "Kurser"}</h4>${courses.map(row).join("")}` : ""}
     ${!progs.length && !courses.length ? `<p class="note" style="padding:8px 10px">Inga träffar på ”${esc(q)}”.</p>` : ""}`;
+  if(res.length && res.every(r=>r.fuzzy)) box.insertAdjacentHTML("afterbegin", `<p class="note" style="padding:6px 10px 0">Inga exakta träffar – visar det som liknar ”${esc(q)}”.</p>`);
 }
 function showProgramCourses(id, pid, lv, ctx){
   const p = PROGRAMS[lv].find(x=>x.id===pid), box = $("#"+id+"-res");
@@ -3770,8 +3843,9 @@ function onbFly(r, c, prevTop){
 }
 function onbGo(step, dir="fwd"){ onbCollect(); onb.q = ""; onb.dir = dir; onb.step = step; renderOnb(); if((step===1 || step===5) && dir==="fwd") confetti(); }
 function programButtons(list, q, just){
-  const t = norm(q);
-  const f = list.filter(p => !t || norm(p.name+" "+(p.inr||[]).join(" ")+" "+(ALIASES[p.name.toLowerCase()]||"")).includes(t));
+  const toks = wordsOf(q);
+  const f = !toks.length ? list.slice() : list.map(p => ({p, r:scoreText(toks, wordsOf(p.name), wordsOf((p.inr||[]).join(" ")+" "+aliasFor(p.name)+" "+(p.sub||"")))}))
+    .filter(o=>o.r.s).sort((a,b)=>b.r.s-a.r.s).map(o=>o.p);
   // Det valda programmet hamnar överst, så man ser direkt vad man har valt
   // Årskurserna är så få att alla syns ändå, så där blir den valda bara markerad och stannar på sin plats
   const sel = f.findIndex(p=>p.id===onb.program); if(sel>0 && !isGr(onb.level)) f.unshift(f.splice(sel,1)[0]);
@@ -7215,6 +7289,9 @@ document.addEventListener("click", e => {
   // inloggning
   if(d.login!==undefined){ openLogin(); return; }
   if(d.loginSend!==undefined){ loginSend(d.loginSend || "join"); return; }
+  if(d.loginHave!==undefined){ const email = loginEmail();
+    if(!/^\S+@\S+\.\S+$/.test(email)){ login.err = "Skriv din e-post först, sedan koden."; return renderLogin(); }
+    Object.assign(login, {kind:d.loginHave || "join", step:"check", err:"", busy:false}); renderLogin(); return; }
   if(d.loginTo){ loginEmail(); Object.assign(login, {step:d.loginTo, err:"", busy:false}); renderLogin(); return; }
   if(d.loginSetPw!==undefined){ loginSetPw(); return; }
   if(d.loginLater!==undefined){ login.needPw = false; loginDone(); return; }
@@ -7928,7 +8005,8 @@ function renderLogin(){
       l.mode==="more" ? "Testpaketet är gjort! Med ett konto kan du göra alla paket och samla coins." : "Skriv din e-post så skickar vi en kod. Sedan väljer du ett lösenord.",
       mailField,
       `<button class="btn gold login-go" data-login-send="join" ${l.busy?"disabled":""}>${l.busy ? "Skickar …" : "Skicka kod"}</button>`,
-      `<button class="login-switch" data-login-to="in">Redan med? <b>Logga in</b></button>`);
+      `<div class="login-links"><button class="login-switch" data-login-have="join">Har du redan en kod?</button>
+        <button class="login-switch" data-login-to="in">Redan med? <b>Logga in</b></button></div>`);
     below = skip;
   } else if(l.step==="in"){
     main = card("Logga in", "",
@@ -7942,7 +8020,8 @@ function renderLogin(){
     main = card("Glömt lösenordet?", "Skriv din e-post så skickar vi en kod. Sedan väljer du ett nytt lösenord.",
       mailField,
       `<button class="btn gold login-go" data-login-send="forgot" ${l.busy?"disabled":""}>${l.busy ? "Skickar …" : "Skicka kod"}</button>`,
-      `<button class="login-switch" data-login-to="in">← Tillbaka till Logga in</button>`);
+      `<div class="login-links"><button class="login-switch" data-login-have="forgot">Har du redan en kod? <b>Skriv in den</b></button>
+        <button class="login-switch" data-login-to="in">← Tillbaka till Logga in</button></div>`);
   } else if(l.step==="warn"){
     main = card("⚠️ Utan konto missar du det bästa", "Det här gäller om du fortsätter utan att gå med:",
       `<ul class="login-warn">
@@ -8001,7 +8080,7 @@ async function loginSend(kind){
     : error.status===429 ? "För många mejl just nu. Vänta en stund och försök igen."
     : kind==="forgot" && /signup|not found|not allowed/i.test(error.message) ? "Det finns inget konto med den e-posten. Gå med i stället."
     : "Det gick inte att skicka mejlet. Försök igen.";
-  Object.assign(login, {busy:false, err:msg, step:error ? login.step : "check"});
+  Object.assign(login, {busy:false, err:msg, step:(error && !wait) ? login.step : "check"});
   renderLogin();
 }
 async function loginCode(){
