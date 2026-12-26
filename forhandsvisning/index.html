@@ -19,9 +19,9 @@
 /* Layout: mjukt app-skal. Desktop: flikar i toppen. Mobil: bottenmeny. Kort i rutnät som staplas. */
 :root{
   --bg:#F4F6FB; --surface:#FFFFFF; --surface-2:#EDF0F8; --ink:#1E2440; --muted:#646C86; --line:#E1E5F0;
-  --primary:#4C6EF5; --primary-deep:#3651C9; --primary-soft:#E5EBFF; --primary-ink:#FFFFFF;
+  --primary:#4361EE; --primary-deep:#3651C9; --primary-soft:#E5EBFF; --primary-ink:#FFFFFF;
   --coin:#F7B731; --coin-deep:#9C6600; --coin-soft:#FFF3D1;
-  --xp:#8B5CF6; --xp-soft:#EEE6FF;
+  --xp:#8558EC; --xp-soft:#EEE6FF;
   --good:#24895A; --good-soft:#DDF5E7; --bad:#D0473C; --bad-soft:#FDE6E3;
   --peach:#FFE6D9; --mint:#D9F4E9; --lilac:#ECE5FF; --sky:#DDEEFF; --butter:#FFF4CF;
   --shadow:0 1px 2px rgba(30,36,64,.06), 0 6px 18px rgba(30,36,64,.06);
@@ -32,25 +32,25 @@
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#121528; --surface:#1B2038; --surface-2:#252B48; --ink:#EEF0FA; --muted:#A3AAC6; --line:#2E355A;
   --primary:#8EA4FF; --primary-deep:#6F88F0; --primary-soft:#262F5C; --primary-ink:#121528;
-  --coin:#FFC94D; --coin-deep:#FFD978; --coin-soft:#3D3218; --xp:#B79BFF; --xp-soft:#2F2752;
+  --coin:#FFC94D; --coin-deep:#FFD978; --coin-soft:#3D3218; --xp:#B79BFF; --xp-soft:#2F2752; --xp-ink:#1B1238; --tab-on:#4ADE80;
   --good:#5FD394; --good-soft:#173A28; --bad:#FF8C80; --bad-soft:#45211E;
   --peach:#43291F; --mint:#183A2F; --lilac:#2F2752; --sky:#1C3350; --butter:#3A3218;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25); color-scheme:dark;}}
 :root[data-theme="dark"]{
   --bg:#121528; --surface:#1B2038; --surface-2:#252B48; --ink:#EEF0FA; --muted:#A3AAC6; --line:#2E355A;
   --primary:#8EA4FF; --primary-deep:#6F88F0; --primary-soft:#262F5C; --primary-ink:#121528;
-  --coin:#FFC94D; --coin-deep:#FFD978; --coin-soft:#3D3218; --xp:#B79BFF; --xp-soft:#2F2752;
+  --coin:#FFC94D; --coin-deep:#FFD978; --coin-soft:#3D3218; --xp:#B79BFF; --xp-soft:#2F2752; --xp-ink:#1B1238; --tab-on:#4ADE80;
   --good:#5FD394; --good-soft:#173A28; --bad:#FF8C80; --bad-soft:#45211E;
   --peach:#43291F; --mint:#183A2F; --lilac:#2F2752; --sky:#1C3350; --butter:#3A3218;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 6px 18px rgba(0,0,0,.25); color-scheme:dark;}
 
 *{box-sizing:border-box}
-body{--g1:#4C6EF5;--g2:#7A5CF0;--g3:#A35CE8;overflow-x:hidden;min-height:100vh;background:linear-gradient(170deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%) fixed,var(--g1);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.5}
+body{--g1:#4A6BEE;--g2:#7A5CF0;--g3:#8E4FD0;overflow-x:hidden;min-height:100vh;background:linear-gradient(170deg,var(--g1) 0%,var(--g2) 50%,var(--g3) 100%) fixed,var(--g1);color:var(--ink);font-family:var(--f-body);font-size:15.5px;line-height:1.5}
 /* Plats för klockan/notchen så att toppmenyn inte lägger sig över innehållet */
 body{margin:0;padding-top:var(--sat,env(safe-area-inset-top,0px))}
 body::before{content:"";position:fixed;inset:0 0 auto;height:var(--sat,env(safe-area-inset-top,0px));z-index:10;background:var(--g1)}
-body[data-view="plugga"],body[data-view="quiz"],body[data-view="result"]{--g1:#2F6FF0;--g2:#1E97D0;--g3:#14B8A6}
-body[data-view="kompisar"]{--g1:#7C3AED;--g2:#B046D6;--g3:#EC4899}
+body[data-view="plugga"],body[data-view="quiz"],body[data-view="result"]{--g1:#2F6FF0;--g2:#197DAD;--g3:#0E8478}
+body[data-view="kompisar"]{--g1:#7C3AED;--g2:#AE45D4;--g3:#CD3F85}
 body[data-view="profil"]{--g1:#334155;--g2:#3E4A60;--g3:#4A576E}
 body[data-view="installningar"]{--g1:#334155;--g2:#334155;--g3:#334155;background:var(--bg)}
 body[data-view="installningar"] .bg-fx{display:none}
@@ -67,7 +67,7 @@ p{margin:0}
 /* Mynt, XP och Slanten */
 .coin{display:inline-block;width:1.15em;height:1.15em;border-radius:50%;background:var(--coin);flex:none;vertical-align:-.2em;
   box-shadow:inset 0 -2px 0 rgba(0,0,0,.18), inset 0 0 0 .18em rgba(255,255,255,.35)}
-.xp{display:inline-grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.62em;color:#fff;background:var(--xp);border-radius:6px;padding:1px 5px;vertical-align:.12em}
+.xp{display:inline-grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:.62em;color:var(--xp-ink,#fff);background:var(--xp);border-radius:6px;padding:1px 5px;vertical-align:.12em}
 .slanten{--s:34px;width:var(--s);height:var(--s);border-radius:50%;background:var(--coin);position:relative;flex:none;box-shadow:inset 0 calc(var(--s)*-.09) 0 rgba(0,0,0,.15)}
 .slanten::before,.slanten::after{content:"";position:absolute;top:36%;width:12%;height:18%;border-radius:40%;background:#3B2600}
 .slanten::before{left:31%}.slanten::after{right:31%}
@@ -112,7 +112,7 @@ p{margin:0}
 
 /* Topp */
 .top{position:sticky;top:var(--sat,env(safe-area-inset-top,0px));z-index:5;background:var(--g1);color:#fff}
-.top .balance{background:rgba(255,255,255,.18);color:#fff}
+.top .balance{background:rgba(0,0,0,.16);color:#fff}
 .menu-btn{width:40px;height:40px;border-radius:12px;border:0;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;flex:none}
 .menu-btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 body[data-view="installningar"] .menu-btn{background:#fff;color:#334155}
@@ -124,13 +124,13 @@ body[data-view="installningar"] .menu-btn{background:#fff;color:#334155}
 .tab svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tab:hover{background:rgba(255,255,255,.12)}
 .tab{position:relative;transition:color .2s}
-.tab[aria-selected="true"]{background:#fff;color:#15A34A}
+.tab[aria-selected="true"]{background:#fff;color:#15803D}
 .top-right{display:flex;align-items:center;gap:10px}
 .balance{display:flex;align-items:center;gap:7px;background:var(--coin-soft);border-radius:999px;padding:6px 14px 6px 8px;font-weight:800;font-variant-numeric:tabular-nums;border:0}
 .balance .coin{width:22px;height:22px}
 .balance.bump{animation:bump .55s cubic-bezier(.3,1.6,.5,1)}
 .balance.ctick,.lvl-pill.ctick{animation:coinTick .18s ease-out}
-.lvl-pill{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:6px 14px;background:rgba(255,255,255,.18);color:#fff;position:relative}
+.lvl-pill{display:flex;align-items:center;gap:7px;border:0;border-radius:999px;padding:6px 14px;background:rgba(0,0,0,.16);color:#fff;position:relative}
 .lvl-num{display:inline-block;font-weight:900}
 .lvl-side{display:grid;gap:4px;text-align:left}
 .lvl-side small{font-size:13px;font-weight:800;line-height:1;white-space:nowrap}
@@ -254,7 +254,7 @@ body[data-view="installningar"] .menu-btn{background:#fff;color:#334155}
 .gsw{width:15px;height:15px;border-radius:5px;background:color-mix(in srgb,var(--good) 34%,var(--surface));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--good) 55%,transparent);flex:none}
 .gsw.big{width:44px;height:28px;border-radius:9px}
 .h-info{display:flex;align-items:center;gap:8px}
-.info-btn{width:24px;height:24px;border-radius:50%;border:0;background:var(--primary);color:#fff;font:italic 800 14px Georgia,serif;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 60%,#000)}
+.info-btn{width:24px;height:24px;border-radius:50%;border:0;background:var(--primary);color:var(--primary-ink);font:italic 800 14px Georgia,serif;display:grid;place-items:center;flex:none;box-shadow:0 2px 0 color-mix(in srgb,var(--primary) 60%,#000)}
 .rules-sheet{gap:12px}
 .rules-sheet h2{margin:0}
 .rule-tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -308,7 +308,7 @@ body[data-view="quiz"] .bg-fx b,body[data-view="admin"] .bg-fx b,body[data-view=
 .hero.home .amount{font-size:84px;justify-content:center;margin-top:10px;text-shadow:0 6px 24px rgba(0,0,0,.15)}
 .hero.home .amount .coin{width:64px;height:64px;animation:spin 6s ease-in-out infinite}
 @keyframes spin{0%,80%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
-.hero.home .amount-lbl{font-weight:800;opacity:.85;margin-top:-12px}
+.hero.home .amount-lbl{font-weight:800;margin-top:-12px}
 .hero.home .today{width:min(100%,360px);justify-items:center}
 .hero.home .today .meter{width:100%}
 .hero.home .btn.big{max-width:420px;display:flex;justify-content:center;align-items:center;gap:10px;font-size:18px;padding:17px 22px}
@@ -366,9 +366,9 @@ body[data-view="quiz"] .bg-fx b,body[data-view="admin"] .bg-fx b,body[data-view=
 .hero.shop .wk-slide{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .hero h1{font-size:clamp(30px,7.4vw,44px);overflow-wrap:break-word;hyphens:auto}
 .hero .sub{font-weight:700;opacity:.85;font-size:14px}
-.hero-kind{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;opacity:.85;margin-bottom:4px}
+.hero-kind{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;margin-bottom:4px}
 .hero.shop .hero-kind{color:#E3BE72;opacity:1}
-.btn.glass{white-space:nowrap;flex:none;background:rgba(255,255,255,.2);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
+.btn.glass{white-space:nowrap;flex:none;background:rgba(0,0,0,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3)}
 .btn.glass:active{transform:translateY(1px)}
 .hero .chip.jump{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);display:inline-flex;align-items:center;gap:8px}
 .hero .chip.jump::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tint)}
@@ -385,7 +385,7 @@ body[data-view="quiz"] .bg-fx b,body[data-view="admin"] .bg-fx b,body[data-view=
 .tile b .coin{width:22px;height:22px}
 .hero-row{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
 .hero-hi{font-family:var(--f-display);font-weight:600;font-size:20px}
-.streak-pill{display:inline-flex;align-items:center;background:rgba(255,255,255,.2);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13.5px;white-space:nowrap}
+.streak-pill{display:inline-flex;align-items:center;background:rgba(0,0,0,.16);border-radius:999px;padding:5px 12px;font-weight:800;font-size:13.5px;white-space:nowrap}
 .hero .amount{font-family:var(--f-display);font-size:56px;font-weight:600;line-height:1;display:flex;align-items:center;gap:12px}
 .hero .amount .coin{width:46px;height:46px}
 .today{display:grid;gap:6px;font-size:14px;font-weight:700}
@@ -907,7 +907,7 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
   background:linear-gradient(135deg,var(--sc) 0%,var(--sc2) 100%)}
 .cc-ico{width:42px;height:42px;border-radius:13px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--f-display);font-size:19px;font-weight:700;flex:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.3);position:relative}
 .cc-top h3{font-size:18px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cc-top small{display:block;font-weight:700;opacity:.85;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cc-top small{display:block;font-weight:700;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cc-top > div{position:relative;min-width:0;flex:1}
 .cc-chev{position:relative;flex:none;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:26px;font-weight:700;line-height:1;padding-bottom:3px;transition:transform .2s}
 .course-card.open .cc-chev{transform:rotate(90deg)}
@@ -1147,7 +1147,7 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
 .bal{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(227,190,114,.5);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 14px 6px 8px;font-family:var(--f-display);font-size:20px;font-weight:600}
 .bal .coin{width:24px;height:24px}
 .sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.sec-head h2{font-size:15px;font-family:var(--f-body);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.sec-head h2{font-size:15px;font-family:var(--f-body);font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.82)}
 .sec-sub{font-size:12.5px;font-weight:800;color:var(--coin-deep)}
 .wk,.brands-sec{display:grid;gap:12px}
 .wk-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:22px;scrollbar-width:none}
@@ -1197,7 +1197,7 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
 .cat-ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:var(--tint,var(--surface-2))}
 .cat-head h2{font-size:19px}
 .cat-head small{display:block;font-size:12.5px;color:var(--muted);font-weight:700}
-.cat-head .count{color:var(--muted);font-weight:800;font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:1px 9px}
+.cat-head .count{color:#fff;font-weight:800;font-size:12.5px;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:1px 9px}
 .offers{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:16px;padding:2px 16px 8px;margin-inline:-16px;scrollbar-width:none}
 .offers::-webkit-scrollbar{display:none}
 .offers.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;padding:0;margin:0}
@@ -1274,7 +1274,7 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
 .login-fx b:nth-of-type(6){left:38%;--z:12px;animation-delay:-14s;animation-duration:21s}
 #onb .sheet{position:relative;box-shadow:0 30px 80px rgba(0,0,0,.4)}
 .login-feats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;width:100%}
-.login-feats div{display:grid;justify-items:center;gap:2px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 6px;backdrop-filter:blur(6px)}
+.login-feats div{display:grid;justify-items:center;gap:2px;background:rgba(0,0,0,.14);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:12px 6px;backdrop-filter:blur(6px)}
 .login-feats span{font-size:24px;line-height:28px;height:28px}
 .login-feats .coin{width:24px;height:24px;margin:2px 0}
 .login-feats b{font-size:14.5px}
@@ -1297,14 +1297,14 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
 .login-hero{display:grid;justify-items:center;gap:6px}
 .login-mascot{display:flex;filter:drop-shadow(0 0 28px rgba(247,183,49,.55));margin-bottom:6px}
 .login-brand{font-family:var(--f-display);font-weight:700;font-size:44px;line-height:1;letter-spacing:-.5px;text-shadow:0 6px 24px rgba(0,0,0,.3)}
-.login-switch{background:none;border:0;color:rgba(255,255,255,.85);font:inherit;font-size:14.5px;font-weight:600;padding:4px 0;cursor:pointer;justify-self:center}
-.login-switch b{color:var(--coin)}
+.login-switch{background:none;border:0;color:#fff;font:inherit;font-size:14.5px;font-weight:600;padding:4px 0;cursor:pointer;justify-self:center}
+.login-switch b{color:#fff;text-decoration:underline;text-underline-offset:3px}
 .login-links{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .login-show{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:rgba(255,255,255,.8)}
 .login-code{font-size:24px;letter-spacing:.3em;text-align:center}
 .login-card{width:100%;box-sizing:border-box;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.06));color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:28px;padding:26px 24px;display:grid;gap:14px;text-align:left;box-shadow:0 24px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:pop .4s cubic-bezier(.3,1.4,.5,1)}
-.login-card .note{color:rgba(255,255,255,.78)}
-.login-card label.f{color:rgba(255,255,255,.85)}
+.login-card .note{color:#fff}
+.login-card label.f{color:#fff}
 .login-card .input{background:rgba(10,12,40,.35);border-color:rgba(255,255,255,.22);color:#fff}
 .login-card .input::placeholder{color:rgba(255,255,255,.45)}
 .login-card .input:focus{border-color:var(--coin);box-shadow:0 0 0 3px rgba(247,183,49,.25)}
@@ -1318,14 +1318,14 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
 .login-ghost{background:rgba(255,255,255,.12);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
 @media (max-width:380px){.login-two{grid-template-columns:1fr}}
 .login-card h2{font-size:26px;margin:0}
-.login-free{color:var(--coin);font-size:1.18em;text-shadow:0 0 18px rgba(247,183,49,.45)}
+.login-free{color:#FDE68A;font-size:1.18em;text-shadow:0 0 18px rgba(247,183,49,.45)}
 .login-card .note{margin:0}
 .login-go{width:100%;padding:14px 20px;font-size:16.5px}
 .login-err{margin:0;color:#FFB0B0;font-weight:700;font-size:14px}
 .login-below{display:grid;gap:8px;justify-items:center}
-.login-skip{background:none;border:0;color:#fff;font-weight:800;font-size:15.5px;padding:6px 10px;opacity:.92}
-.login-small{margin:0;color:rgba(255,255,255,.7);font-size:13px;max-width:320px}
-.login-brands{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;color:rgba(255,255,255,.7);font-size:12.5px;font-weight:700}
+.login-skip{background:none;border:0;color:#fff;font-weight:800;font-size:15.5px;padding:6px 10px}
+.login-small{margin:0;color:#fff;font-size:13px;max-width:320px}
+.login-brands{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;color:#fff;font-size:12.5px;font-weight:700}
 .login-brands span{margin-right:2px}
 .buy{min-height:100%;background:var(--tint);display:grid;place-items:center;padding:max(32px,var(--sat,env(safe-area-inset-top,0px))) 24px max(32px,var(--sab,env(safe-area-inset-bottom,0px)));animation:buyIn .35s cubic-bezier(.2,1.2,.4,1)}
 @keyframes buyIn{from{transform:translateY(40px);opacity:0}}
@@ -1350,7 +1350,7 @@ button.lvn.can .gbox{animation:giftHop 1.6s ease-in-out infinite}
 .prod-art{height:122px;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 62%,color-mix(in srgb,var(--brand) 26%,#fff),color-mix(in srgb,var(--brand) 12%,#fff));border-bottom:5px solid var(--brand)}
 .prod-art > svg{filter:drop-shadow(0 8px 8px rgba(15,23,42,.18))}
 .prod-logo{position:absolute;left:8px;top:8px;display:flex;filter:drop-shadow(0 2px 4px rgba(0,0,0,.15))}
-.prod-off{position:absolute;right:8px;top:8px;background:#EF4444;color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:3px 8px}
+.prod-off{position:absolute;right:8px;top:8px;background:#DC2626;color:#fff;font-weight:900;font-size:12px;border-radius:999px;padding:3px 8px}
 .prod-body{padding:10px 12px 12px;display:grid;gap:6px}
 .prod-body h3{font-size:14.5px;line-height:1.2;margin:0;min-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .prod-price{display:flex;align-items:center;gap:5px;font-weight:900;font-size:15px}
@@ -1767,6 +1767,8 @@ button.set-row:active,.set-me:active,.set-link:active{background:var(--surface-2
 .set-chev{color:var(--muted);font-size:24px;line-height:1;opacity:.6}
 .set-input{border:0;background:none;text-align:right;font:inherit;font-weight:600;color:var(--muted);min-width:0;width:50%;padding:6px 0}
 .set-input:focus{outline:none;color:var(--ink)}
+.set-input:focus-visible{outline:2px solid var(--primary);outline-offset:3px;border-radius:6px}
+#modal:focus,#ask:focus,#doc:focus{outline:none}
 .set-select{border:0;background:var(--surface-2);border-radius:8px;font:inherit;font-weight:700;color:var(--ink);padding:6px 10px}
 .set-del{border:0;background:none;color:var(--bad);font-weight:800;font-size:14px;padding:6px 0}
 .set-switch{position:relative;flex:none}
@@ -1937,7 +1939,7 @@ button.set-row:active,.set-me:active,.set-link:active{background:var(--surface-2
     justify-content:space-around;gap:0;padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + var(--sab,env(safe-area-inset-bottom,0px))) max(8px,env(safe-area-inset-left,0px))}
   .tab{flex-direction:column;gap:2px;font-size:11.5px;padding:6px 8px;border-radius:14px;flex:1;color:var(--muted)}
   .tab:hover{background:var(--surface-2)}
-  .tab[aria-selected="true"]{background:none;color:#15A34A;font-weight:800}
+  .tab[aria-selected="true"]{background:none;color:var(--tab-on,#15803D);font-weight:800}
   .tab[aria-selected="true"]:hover{background:none}
   .tab[aria-selected="true"]::before{content:"";position:absolute;left:50%;top:-20px;width:70px;height:40px;transform:translateX(-50%);
     background:var(--surface);border-radius:70px 70px 0 0;box-shadow:0 -5px 10px -6px rgba(0,0,0,.18)}
@@ -2532,17 +2534,17 @@ const WANTED_SAMPLE = [["Matematik 1b","Algebra och ekvationer",148],["Kemi 1","
 // Ämnesfärg och symboler för kurskorten
 const SUBJECTS = [
   [/matem|analys|algebra|statist|linjär/i, "#2F6FF0","#5B4CF0", "∑", ["π","x²","√","÷"]],
-  [/ekonom|företag|redovis|marknad|finans/i, "#0E9F6E","#14B8A6", "%", ["kr","↗","€","%"]],
-  [/kemi/i, "#0891B2","#22C3A6", "⚗", ["H₂O","pH","CO₂","⚛"]],
+  [/ekonom|företag|redovis|marknad|finans/i, "#0C875E","#0E8478", "%", ["kr","↗","€","%"]],
+  [/kemi/i, "#07819E","#178571", "⚗", ["H₂O","pH","CO₂","⚛"]],
   [/fysik/i, "#4F46E5","#7C3AED", "⚛", ["E=mc²","λ","F","Ω"]],
-  [/biolog|anatomi|fysiolog|medicin|vård/i, "#E11D48","#F97316", "♥", ["DNA","♥","✚","⚕"]],
-  [/histor|samhäll|religion|geograf|filosof/i, "#B45309","#E59E0B", "⌛", ["1914","⚖","✦","⌛"]],
+  [/biolog|anatomi|fysiolog|medicin|vård/i, "#E11D48","#C05911", "♥", ["DNA","♥","✚","⚕"]],
+  [/histor|samhäll|religion|geograf|filosof/i, "#B45309","#9E6D08", "⌛", ["1914","⚖","✦","⌛"]],
   [/svensk|engelsk|språk|spansk|tysk|fransk/i, "#7C3AED","#DB2777", "Aa", ["“ ”","¶","Aa","✎"]],
   [/program|data|webb|system/i, "#1E293B","#4F46E5", "</>", ["{ }",";","=>","</>"]],
   [/rätt|juridik|avtal/i, "#334155","#64748B", "§", ["§","⚖","§","✦"]],
 ];
 function subjectOf(c){
-  const m = SUBJECTS.find(x=>x[0].test(c)) || [null,"#6D28D9","#EC4899","★",["★","✎","✦","?"]];
+  const m = SUBJECTS.find(x=>x[0].test(c)) || [null,"#6D28D9","#CD3F85","★",["★","✎","✦","?"]];
   return {c1:m[1], c2:m[2], ico:m[3], sym:m[4]};
 }
 const COURSE_TINTS = ["var(--sky)","var(--mint)","var(--lilac)","var(--peach)","var(--butter)"];
@@ -7189,7 +7191,7 @@ function renderSettings(){
     <span class="set-seg">${[["auto","Auto"],["light","Ljust"],["dark","Mörkt"]].map(([k,n])=>`<button class="${S.theme===k?"on":""}" data-theme-set="${k}">${n}</button>`).join("")}</span></div>
 </div></div>
 <p class="set-foot">Pluggpeng · förhandsvisning</p>`; return; }
-  const sw = (id, on) => `<label class="set-switch"><input type="checkbox" id="${id}" ${on?"checked":""}><i></i></label>`;
+  const sw = (id, on, name="") => `<label class="set-switch"><input type="checkbox" id="${id}" ${on?"checked":""} ${name ? `aria-label="${name}"` : ""}><i></i></label>`;
   const soon = (k,c,t) => `<button class="set-row" data-soon>${sIco(k,c)}<span class="set-txt">${t}</span>${chev}</button>`;
   $("#view-installningar").innerHTML = `
 <div class="set-head"><button class="set-back" data-back>‹ Tillbaka</button><h1>Inställningar</h1></div>
@@ -7214,14 +7216,14 @@ function renderSettings(){
   ${!NATIVE ? `<div class="set-row">${sIco("phone","#64748B")}<span class="set-txt">Notiser finns i mobilappen<small>Det du väljer här gäller när du använder appen i telefonen</small></span></div>`
     : notifPerm==="denied" ? `<button class="set-row" data-phone-settings>${sIco("bell","#64748B")}<span class="set-txt">Notiser är avstängda i telefonen<small>Tryck för att slå på dem i telefonens inställningar</small></span>${chev}</button>`
     : notifPerm!=="granted" ? `<button class="set-row" data-notif-ask>${sIco("bell","#22C55E")}<span class="set-txt blue">Slå på notiser<small>Välj vilka påminnelser du vill ha</small></span>${chev}</button>` : ""}
-  <div class="set-row">${sIco("bell","#EF4444")}<span class="set-txt">Dags att plugga<small>En gång om dagen, om du inte redan har pluggat</small></span>${sw("rem-on", S.reminders)}</div>
+  <div class="set-row">${sIco("bell","#EF4444")}<span class="set-txt">Dags att plugga<small>En gång om dagen, om du inte redan har pluggat</small></span>${sw("rem-on", S.reminders, "Dags att plugga")}</div>
   ${S.reminders ? `<label class="set-row">${sIco("clock","#EF4444")}<span class="set-txt">Tid för påminnelsen</span>${timeSelect("rem-at")}</label>` : ""}
-  <div class="set-row">${sIco("bell","#F59E0B")}<span class="set-txt">Rädda din streak<small>Kl 17 när du har en streak och inte har pluggat den dagen</small></span>${sw("set-streak", S.notifStreak)}</div>
-  ${loggedIn() ? `<div class="set-row">${sIco("user","#F97316")}<span class="set-txt">En kompis har utmanat dig<small>Direkt när en kompis skickar en utmaning</small></span>${sw("set-duel", S.notifDuel!==false)}</div>` : ""}
-  ${loggedIn() ? `<div class="set-row">${sIco("trophy","#A855F7")}<span class="set-txt">Ligan avgörs snart<small>Söndag kväll, innan veckans liga är slut</small></span>${sw("set-league", S.notifLeague)}</div>` : ""}
-  ${loggedIn() ? `<div class="set-row">${sIco("tag","#EC4899")}<span class="set-txt">Specialerbjudanden<small>Reklam om extra coins och rabatter. Av tills du slår på det.</small></span>${sw("set-offers", S.pushOffers===true)}</div>` : ""}
+  <div class="set-row">${sIco("bell","#F59E0B")}<span class="set-txt">Rädda din streak<small>Kl 17 när du har en streak och inte har pluggat den dagen</small></span>${sw("set-streak", S.notifStreak, "Rädda din streak")}</div>
+  ${loggedIn() ? `<div class="set-row">${sIco("user","#F97316")}<span class="set-txt">En kompis har utmanat dig<small>Direkt när en kompis skickar en utmaning</small></span>${sw("set-duel", S.notifDuel!==false, "En kompis har utmanat dig")}</div>` : ""}
+  ${loggedIn() ? `<div class="set-row">${sIco("trophy","#A855F7")}<span class="set-txt">Ligan avgörs snart<small>Söndag kväll, innan veckans liga är slut</small></span>${sw("set-league", S.notifLeague, "Ligan avgörs snart")}</div>` : ""}
+  ${loggedIn() ? `<div class="set-row">${sIco("tag","#EC4899")}<span class="set-txt">Specialerbjudanden<small>Reklam om extra coins och rabatter. Av tills du slår på det.</small></span>${sw("set-offers", S.pushOffers===true, "Specialerbjudanden")}</div>` : ""}
   ${DEV && NATIVE ? `<button class="set-row" data-test-streak>${sIco("bell","#64748B")}<span class="set-txt blue">Testa en notis (om 10 s)</span></button>` : ""}
-  ${loggedIn() ? `<div class="set-row">${sIco("mail","#0EA5E9")}<span class="set-txt">Nyhetsbrev via mejl<small>Ibland, om nyheter i Pluggpeng. Du kan sluta när du vill.</small></span>${sw("set-news", !!S.newsOptin)}</div>` : ""}
+  ${loggedIn() ? `<div class="set-row">${sIco("mail","#0EA5E9")}<span class="set-txt">Nyhetsbrev via mejl<small>Ibland, om nyheter i Pluggpeng. Du kan sluta när du vill.</small></span>${sw("set-news", !!S.newsOptin, "Nyhetsbrev via mejl")}</div>` : ""}
 </div></div>
 
 <div class="set-group"><h3>Utseende</h3><div class="set-list">
@@ -7230,7 +7232,7 @@ function renderSettings(){
 </div></div>
 
 <div class="set-group"><h3>Integritet</h3><div class="set-list">
-  <div class="set-row">${sIco("eye","#0EA5E9")}<span class="set-txt">Visa mig i ligan<small>Andra ser ditt namn och din XP</small></span>${sw("set-show", S.showInLeague)}</div>
+  <div class="set-row">${sIco("eye","#0EA5E9")}<span class="set-txt">Visa mig i ligan<small>Andra ser ditt namn och din XP</small></span>${sw("set-show", S.showInLeague, "Visa mig i ligan")}</div>
   <button class="set-row" data-mail-data>${sIco("down","#0EA5E9")}<span class="set-txt">Få ut mina uppgifter<small>Mejla oss så skickar vi dem till dig</small></span>${chev}</button>
   <button class="set-row" data-open-doc="integritet">${sIco("lock","#0EA5E9")}<span class="set-txt">Integritetspolicy</span>${chev}</button>
 </div></div>
@@ -7618,7 +7620,28 @@ document.addEventListener("keydown", e => {
   if(e.key!=="Escape") return;
   if(!$("#doc").hidden){ $("#doc").hidden = true; return; }
   if(!$("#modal").hidden && !login) closeModal(); });
-$("#modal").addEventListener("click", e => { if(e.target.id==="modal" && !login) closeModal(); });   // inloggningen stängs med sina egna knappar
+$("#modal").addEventListener("click", e => { if(e.target.id==="modal" && !login) closeModal(); });
+// Tangentbord: håll fokus i rutan som ligger överst, så att Tab inte hoppar till sidan bakom.
+// När en ruta öppnas flyttas fokus till själva rutan (inte till ett fält, då skulle mobilens tangentbord öppnas).
+// När den stängs går fokus tillbaka dit det var.
+const OVERLAYS = ["#doc","#ask","#modal"];
+const topOverlay = () => OVERLAYS.map(s => $(s)).find(el => el && !el.hidden);
+const focusables = box => [...box.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')]
+  .filter(el => !el.disabled && !el.closest("[hidden]") && el.getClientRects().length);
+document.addEventListener("keydown", e => {
+  if(e.key!=="Tab") return; const box = topOverlay(); if(!box) return;
+  const f = focusables(box); if(!f.length){ e.preventDefault(); box.focus(); return; }
+  const i = f.indexOf(document.activeElement);
+  if(e.shiftKey ? i<=0 : (i<0 || i===f.length-1)){ e.preventDefault(); (e.shiftKey ? f[f.length-1] : f[0]).focus(); }
+});
+let focusBefore = null;
+new MutationObserver(() => {
+  const box = topOverlay();
+  if(box && !box.contains(document.activeElement)){
+    if(!focusBefore) focusBefore = document.activeElement;
+    setTimeout(() => { if(!box.hidden && !box.contains(document.activeElement)){ box.tabIndex = -1; box.focus({preventScroll:true}); } }, 60);
+  } else if(!box && focusBefore){ const el = focusBefore; focusBefore = null; if(document.contains(el)) el.focus({preventScroll:true}); }
+}).observe(document.body, {subtree:true, attributes:true, attributeFilter:["hidden"]});   // inloggningen stängs med sina egna knappar
 
 // Dold genväg till Admin (bara för teamet): håll inne på Pluggpeng-loggan.
 // Fungerar bara på datorn och i Expo Go från datorn, aldrig i appen som laddas ner från App Store.
